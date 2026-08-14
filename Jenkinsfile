@@ -13,14 +13,14 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker image'
-                bat 'docker build -t st-cicd-test .'
+                sh 'docker build -t st-cicd-test .'
             }
         }
 
         stage('Run Selenium Tests') {
             steps {
                 echo 'Running Selenium tests'
-                bat 'docker run --rm st-cicd-test'
+                sh 'docker run --rm st-cicd-test'
             }
         }
     }
