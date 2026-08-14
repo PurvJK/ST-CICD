@@ -5,7 +5,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out project from GitHub'
+                echo 'Cloning project from GitHub'
                 checkout scm
             }
         }
@@ -19,7 +19,7 @@ pipeline {
 
         stage('Run Selenium Tests') {
             steps {
-                echo 'Running Selenium tests inside Docker'
+                echo 'Running Selenium tests'
                 bat 'docker run --rm st-cicd-test'
             }
         }
@@ -27,11 +27,11 @@ pipeline {
 
     post {
         success {
-            echo 'CI/CD Pipeline Result: SUCCESS'
+            echo 'CI/CD Pipeline Result: PASS'
         }
 
         failure {
-            echo 'CI/CD Pipeline Result: FAILURE'
+            echo 'CI/CD Pipeline Result: FAIL'
         }
     }
 }
